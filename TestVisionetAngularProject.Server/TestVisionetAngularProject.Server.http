@@ -1,0 +1,6 @@
+@TestVisionetAngularProject.Server_HostAddress = http://localhost:5181
+
+GET {{TestVisionetAngularProject.Server_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

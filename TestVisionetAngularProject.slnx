@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="TestVisionetAngularProject.AppHost/TestVisionetAngularProject.AppHost.csproj" />
+  <Project Path="testvisionetangularproject.client/testvisionetangularproject.client.esproj">
+    <Build />
+  </Project>
+  <Project Path="TestVisionetAngularProject.Server/TestVisionetAngularProject.Server.csproj" />
+  <Project Path="TestVisionetAngularProject.ServiceDefaults/TestVisionetAngularProject.ServiceDefaults.csproj" />
+</Solution>

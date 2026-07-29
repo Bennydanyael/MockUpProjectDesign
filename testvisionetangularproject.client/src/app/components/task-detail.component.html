@@ -1,0 +1,828 @@
+<div class="task-container" *ngIf="!loading && taskData; else loadingTemplate">
+  <div class="task-header">
+    <div class="header-left">
+      <button class="btn-close">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        Close
+      </button>
+      <div class="header-info">
+        <h2>Task Information</h2>
+        <span class="task-id"><strong>Detail Task: {{ taskData.taskId }} </strong></span>
+      </div>
+    </div>
+    <div class="header-right">
+      <button class="btn-download">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M8 1V11M8 11L11 8M8 11L5 8M13 13H3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        Download PDF
+      </button>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab" [class.active]="activeTab === 'taskInfo'" (click)="setActiveTab('taskInfo')">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M9 11V6C9 4.34315 10.3431 3 12 3C13.6569 3 15 4.34315 15 6V10.9673M10.4 21H13.6C15.8402 21 16.9603 21 17.816 20.564C18.5686 20.1805 19.1805 19.5686 19.564 18.816C20 17.9603 20 16.8402 20 14.6V12.2C20 11.0799 20 10.5198 19.782 10.092C19.5903 9.71569 19.2843 9.40973 18.908 9.21799C18.4802 9 17.9201 9 16.8 9H7.2C6.0799 9 5.51984 9 5.09202 9.21799C4.71569 9.40973 4.40973 9.71569 4.21799 10.092C4 10.5198 4 11.0799 4 12.2V14.6C4 16.8402 4 17.9603 4.43597 18.816C4.81947 19.5686 5.43139 20.1805 6.18404 20.564C7.03968 21 8.15979 21 10.4 21Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      Task Information
+    </button>
+    <button class="tab" [class.active]="activeTab === 'engineerReport'" (click)="setActiveTab('engineerReport')">
+      <svg width="16" height="16" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="14 20.18 10.41 16.59 9 18 14 23 23 14 21.59 12.58 14 20.18" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M25,5H22V4a2,2,0,0,0-2-2H12a2,2,0,0,0-2,2V5H7A2,2,0,0,0,5,7V28a2,2,0,0,0,2,2H25a2,2,0,0,0,2-2V7A2,2,0,0,0,25,5ZM12,4h8V8H12ZM25,28H7V7h3v3H22V7h3Z" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+        <rect class="cls-1" width="32" height="32" fill="none" />
+      </svg>
+      Engineer Report
+    </button>
+    <button class="tab" [class.active]="activeTab === 'captures'" (click)="setActiveTab('captures')">
+      <svg width="16" height="16" viewBox="0 0 28 28" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:sketch="http://www.bohemiancoding.com/sketch/ns">
+        <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+        <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+        <g id="SVGRepo_iconCarrier">
+          <g id="Page-1" stroke="currentColor" stroke-width="1.5" fill="none" fill-rule="evenodd" sketch:type="MSPage">
+            <g id="Icon-Set-Filled" sketch:type="MSLayerGroup" transform="translate(-260.000000, -156.000000)">
+              <path d="M286.562,166.181 L272.325,180.26 C269.966,182.593 266.141,182.593 263.782,180.26 C261.423,177.928 261.423,174.146 263.782,171.813 L276.596,159.141 C278.168,157.586 280.718,157.586 282.291,159.141 C283.863,160.696 283.863,163.218 282.291,164.772 L269.477,177.444 C268.691,178.222 267.416,178.222 266.629,177.444 C265.843,176.667 265.843,175.406 266.629,174.628 L278.02,163.365 L276.596,161.957 L265.206,173.221 C263.633,174.775 263.633,177.297 265.206,178.853 C266.778,180.407 269.328,180.407 270.901,178.852 L283.714,166.181 C286.073,163.849 286.074,160.065 283.715,157.733 C281.355,155.4 277.531,155.4 275.172,157.733 L261.646,171.108 L261.696,171.157 C259.238,174.281 259.455,178.797 262.358,181.668 C265.262,184.539 269.828,184.754 272.987,182.323 L273.036,182.372 L287.986,167.589 L286.562,166.181" id="attachment-2" sketch:type="MSShapeGroup" stroke="currentColor" stroke-width="1.5" fill="none">
+              </path>
+            </g>
+          </g>
+        </g>
+      </svg>
+      Captures
+    </button>
+    <button class="tab" [class.active]="activeTab === 'location'" (click)="setActiveTab('location')">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 13C13.6569 13 15 11.6569 15 10C15 8.34315 13.6569 7 12 7C10.3431 7 9 8.34315 9 10C9 11.6569 10.3431 13 12 13Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M12 22C16 18 20 14.4183 20 10C20 5.58172 16.4183 2 12 2C7.58172 2 4 5.58172 4 10C4 14.4183 8 18 12 22Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      Location
+    </button>
+  </div>
+
+  <div class="info-cards">
+    <div class="info-card">
+      <div class="info-card-icon" style="background: #c7e3f2;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10 21H6.2C5.0799 21 4.51984 21 4.09202 20.782C3.71569 20.5903 3.40973 20.2843 3.21799 19.908C3 19.4802 3 18.9201 3 17.8V8.2C3 7.0799 3 6.51984 3.21799 6.09202C3.40973 5.71569 3.71569 5.40973 4.09202 5.21799C4.51984 5 5.0799 5 6.2 5H17.8C18.9201 5 19.4802 5 19.908 5.21799C20.2843 5.40973 20.5903 5.71569 20.782 6.09202C21 6.51984 21 7.0799 21 8.2V10M7 3V5M17 3V5M3 9H21M13.5 13.0001L7 13M10 17.0001L7 17M14 21L16.025 20.595C16.2015 20.5597 16.2898 20.542 16.3721 20.5097C16.4452 20.4811 16.5147 20.4439 16.579 20.399C16.6516 20.3484 16.7152 20.2848 16.8426 20.1574L21 16C21.5523 15.4477 21.5523 14.5523 21 14C20.4477 13.4477 19.5523 13.4477 19 14L14.8426 18.1574C14.7152 18.2848 14.6516 18.3484 14.601 18.421C14.5561 18.4853 14.5189 18.5548 14.4903 18.6279C14.458 18.7102 14.4403 18.7985 14.405 18.975L14 21Z" stroke="#0870f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+      <div class="info-card-content">
+        <label>Target Respon</label>
+        <span>{{ taskData.targetResponse }}</span>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <div class="info-card-icon" style="background: #d0f5d5; ">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M3 9H21M7 3V5M17 3V5M6 12H8M11 12H13M16 12H18M6 15H8M11 15H13M16 15H18M6 18H8M11 18H13M16 18H18M6.2 21H17.8C18.9201 21 19.4802 21 19.908 20.782C20.2843 20.5903 20.5903 20.2843 20.782 19.908C21 19.4802 21 18.9201 21 17.8V8.2C21 7.07989 21 6.51984 20.782 6.09202C20.5903 5.71569 20.2843 5.40973 19.908 5.21799C19.4802 5 18.9201 5 17.8 5H6.2C5.0799 5 4.51984 5 4.09202 5.21799C3.71569 5.40973 3.40973 5.71569 3.21799 6.09202C3 6.51984 3 7.07989 3 8.2V17.8C3 18.9201 3 19.4802 3.21799 19.908C3.40973 20.2843 3.71569 20.5903 4.09202 20.782C4.51984 21 5.07989 21 6.2 21Z" stroke="#1ff438" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </div>
+      <div class="info-card-content">
+        <label>Target Date</label>
+        <span>{{ taskData.targetDate }}</span>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <div class="info-card-icon" style="background: #f1d0f5; ">
+        <svg fill="#cb07f2" width="16" height="16" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M2,3V21a1,1,0,0,0,1,1H21a1,1,0,0,0,1-1V3a1,1,0,0,0-1-1H3A1,1,0,0,0,2,3ZM6.256,20a7,7,0,0,1,11.488,0ZM4,4H20V19.937a8.95,8.95,0,0,0-16,0Zm8,10a4,4,0,1,0-4-4A4,4,0,0,0,12,14Zm0-6a2,2,0,1,1-2,2A2,2,0,0,1,12,8Z" />
+        </svg>
+      </div>
+      <div class="info-card-content">
+        <label>Engineer</label>
+        <span>{{ taskData.engineerName }}</span>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <div class="info-card-icon" style="background: #f5dcb8;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9 11V6C9 4.34315 10.3431 3 12 3C13.6569 3 15 4.34315 15 6V10.9673M10.4 21H13.6C15.8402 21 16.9603 21 17.816 20.564C18.5686 20.1805 19.1805 19.5686 19.564 18.816C20 17.9603 20 16.8402 20 14.6V12.2C20 11.0799 20 10.5198 19.782 10.092C19.5903 9.71569 19.2843 9.40973 18.908 9.21799C18.4802 9 17.9201 9 16.8 9H7.2C6.0799 9 5.51984 9 5.09202 9.21799C4.71569 9.40973 4.40973 9.71569 4.21799 10.092C4 10.5198 4 11.0799 4 12.2V14.6C4 16.8402 4 17.9603 4.43597 18.816C4.81947 19.5686 5.43139 20.1805 6.18404 20.564C7.03968 21 8.15979 21 10.4 21Z" stroke="#f57636" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+      <div class="info-card-content">
+        <label>Work Activity</label>
+        <span>{{ taskData.workActivity }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-content">
+    <div *ngIf="activeTab === 'taskInfo'" class="task-info-content">
+      <div class="two-column-layout">
+        <div class="section-card">
+          <div class="info-section-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M9 11V6C9 4.34315 10.3431 3 12 3C13.6569 3 15 4.34315 15 6V10.9673M10.4 21H13.6C15.8402 21 16.9603 21 17.816 20.564C18.5686 20.1805 19.1805 19.5686 19.564 18.816C20 17.9603 20 16.8402 20 14.6V12.2C20 11.0799 20 10.5198 19.782 10.092C19.5903 9.71569 19.2843 9.40973 18.908 9.21799C18.4802 9 17.9201 9 16.8 9H7.2C6.0799 9 5.51984 9 5.09202 9.21799C4.71569 9.40973 4.40973 9.71569 4.21799 10.092C4 10.5198 4 11.0799 4 12.2V14.6C4 16.8402 4 17.9603 4.43597 18.816C4.81947 19.5686 5.43139 20.1805 6.18404 20.564C7.03968 21 8.15979 21 10.4 21Z" stroke="#515cfb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <h3>Informasi Penugasan</h3>
+          </div>
+          <div class="info-panel">
+            <div class="info-row">
+              <span class="label">Work Activity</span>
+              <span class="value" style="color: #f57636;">{{ taskData.workActivity }}</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Target Respon</span>
+              <span class="value" style="color: #f57636;">{{ taskData.targetResponse }}</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Target Date</span>
+              <span class="value" style="color: #f57636;">{{ taskData.targetDate }}</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Account</span>
+              <span class="value" style="color: #f57636;">{{ taskData.account }}</span>
+            </div>
+            <div class="info-row">
+              <span class="label">No. Reference</span>
+              <span class="value">{{ taskData.noReference }}</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Case Type</span>
+              <span class="value">{{ taskData.caseType }}</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Service Point</span>
+              <span class="value">{{ taskData.servicePoint }}</span>
+            </div>
+            <div class="info-row">
+              <span class="label">WO No</span>
+              <span class="value">{{ taskData.woNo }}</span>
+            </div>
+            <div class="info-row">
+              <span class="label">WO Status</span>
+              <!--<span class="value"><span class="status-badge status-done">Done</span></span>-->
+              <span class="value">{{ taskData.woStatus }}</span>
+            </div>
+            <div class="info-row">
+              <span class="label">No. HO Asset ke Gudang SP</span>
+              <span class="value">{{ taskData.noHOAsset }}</span>
+            </div>
+          </div>
+          <div class="description-section">
+            <div class="info-row">
+              <span class="label">Engineer</span>
+              <span class="value">{{ taskData.engineerNameId }}</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Description</span>
+              <span class="value">{{ taskData.description }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <div class="info-section-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" fill="#00ecf0" stroke="#00ecf0">
+              <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+              <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+              <g id="SVGRepo_iconCarrier">
+                <defs>
+                  <style>
+                    .cls-1 {
+                      fill: none;
+                      stroke: #515cfb;
+                      stroke-miterlimit: 10;
+                      stroke-width: 1.91px;
+                    }
+                  </style>
+                </defs>
+                <path class="cls-1" d="M19.64,1.5H4.36L2.45,5.32V7.23a1.91,1.91,0,0,0,3.82,0,1.91,1.91,0,0,0,3.82,0,1.91,1.91,0,0,0,3.82,0,1.91,1.91,0,1,0,3.82,0,1.91,1.91,0,1,0,3.82,0V5.32Z"></path>
+                <path class="cls-1" d="M12,13.91h0a3.82,3.82,0,0,1,3.82,3.82v1a0,0,0,0,1,0,0H8.18a0,0,0,0,1,0,0v-1A3.82,3.82,0,0,1,12,13.91Z"></path>
+                <line class="cls-1" x1="12" y1="12" x2="12" y2="13.91"></line>
+                <line class="cls-1" x1="6.27" y1="18.68" x2="17.73" y2="18.68"></line>
+                <line class="cls-1" x1="0.55" y1="22.5" x2="23.45" y2="22.5"></line>
+                <line class="cls-1" x1="3.41" y1="8.18" x2="3.41" y2="22.5"></line>
+                <line class="cls-1" x1="20.59" y1="8.18" x2="20.59" y2="22.5"></line>
+                <line class="cls-1" x1="2.45" y1="5.32" x2="21.55" y2="5.32"></line>
+                <line class="cls-1" x1="6.27" y1="5.32" x2="6.27" y2="7.23"></line>
+                <line class="cls-1" x1="10.09" y1="5.32" x2="10.09" y2="7.23"></line>
+                <line class="cls-1" x1="13.91" y1="5.32" x2="13.91" y2="7.23"></line>
+                <line class="cls-1" x1="17.73" y1="5.32" x2="17.73" y2="7.23"></line>
+              </g>
+            </svg>
+            <h3>Data Merchant</h3>
+          </div>
+          <div class="info-panel">
+            <div class="info-row">
+              <span class="label">Name</span>
+              <span class="value" style="color: #f57636;">{{ taskData.merchant.name }}</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Address</span>
+              <span class="value">{{ taskData.merchant.address }}</span>
+            </div>
+            <div class="info-row">
+              <span class="label">City</span>
+              <span class="value">{{ taskData.merchant.city }}</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Contact PIC</span>
+              <span class="value">{{ taskData.merchant.contactPIC }}</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Phone</span>
+              <span class="value">{{ taskData.merchant.phone }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="section-card">
+        <div class="info-section-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" fill="#515cfb">
+            <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+            <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+            <g id="SVGRepo_iconCarrier">
+              <defs>
+                <style>
+                  .cls-1 {
+                    fill: none;
+                  }
+
+                  .cls-2 {
+                    clip-path: url(#clip-path);
+                  }
+                </style>
+                <clipPath id="clip-path"> <rect class="cls-1" width="24" height="24"></rect> </clipPath>
+              </defs>
+              <title>processor</title>
+              <g class="cls-2"> <path d="M16.13,19.88H7.88a3.76,3.76,0,0,1-3.75-3.75V7.88A3.75,3.75,0,0,1,7.88,4.13h8.25a3.76,3.76,0,0,1,3.75,3.75v8.25A3.76,3.76,0,0,1,16.13,19.88ZM7.88,5.63A2.24,2.24,0,0,0,5.63,7.88v8.25a2.25,2.25,0,0,0,2.25,2.25h8.25a2.25,2.25,0,0,0,2.25-2.25V7.88a2.25,2.25,0,0,0-2.25-2.25Z"></path>
+              <path d="M9.69,5.57a.74.74,0,0,1-.75-.75V2a.75.75,0,0,1,1.5,0V4.82A.75.75,0,0,1,9.69,5.57Z"></path>
+              <path d="M14.31,5.6a.76.76,0,0,1-.75-.75V2a.75.75,0,0,1,1.5,0V4.85A.75.75,0,0,1,14.31,5.6Z"></path>
+              <path d="M9.69,22.75A.75.75,0,0,1,8.94,22V19.13a.75.75,0,0,1,1.5,0V22A.76.76,0,0,1,9.69,22.75Z"></path>
+              <path d="M14.31,22.78a.76.76,0,0,1-.75-.75v-2.9a.75.75,0,0,1,1.5,0V22A.75.75,0,0,1,14.31,22.78Z"></path>
+              <path d="M22,10.48H19.15a.75.75,0,0,1,0-1.5H22a.75.75,0,0,1,0,1.5Z"></path>
+              <path d="M22,15.1h-2.9a.75.75,0,0,1,0-1.5H22a.75.75,0,0,1,0,1.5Z"></path>
+              <path d="M4.9,10.48H2A.75.75,0,0,1,2,9H4.9a.75.75,0,0,1,0,1.5Z"></path>
+              <path d="M4.9,15.1H2a.75.75,0,0,1,0-1.5H4.9a.75.75,0,0,1,0,1.5Z"></path> </g>
+            </g>
+          </svg>
+          <h3>Data Terminal</h3>
+        </div>
+        <table class="transaction-table">
+          <thead>
+            <tr>
+              <th>Type</th>
+              <th>Product</th>
+              <th>Serial Number</th>
+              <th>Status</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>{{ taskData.terminals.type }}</td>
+              <td>{{ taskData.terminals.product }}</td>
+              <td>{{ taskData.terminals.serialNumber }}</td>
+              <td>{{ taskData.terminals.status }}</td>
+              <td>{{ taskData.terminals.notes }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section-card">
+        <div class="info-section-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" transform="rotate(45)">
+          <g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+          <g id="SVGRepo_iconCarrier">
+            <path d="M6 11C6 8.17157 6 6.75736 6.87868 5.87868C7.75736 5 9.17157 5 12 5H15C17.8284 5 19.2426 5 20.1213 5.87868C21 6.75736 21 8.17157 21 11V16C21 18.8284 21 20.2426 20.1213 21.1213C19.2426 22 17.8284 22 15 22H12C9.17157 22 7.75736 22 6.87868 21.1213C6 20.2426 6 18.8284 6 16V11Z" stroke="#515cfb" stroke-width="1.5"></path>
+            <path opacity="0.5" d="M6 19C4.34315 19 3 17.6569 3 16V10C3 6.22876 3 4.34315 4.17157 3.17157C5.34315 2 7.22876 2 11 2H15C16.6569 2 18 3.34315 18 5" stroke="#515cfb" stroke-width="1.5"></path> </g></svg>
+          <h3>Supply Thermal</h3>
+        </div>
+        <table class="transaction-table">
+          <thead>
+            <tr>
+              <th>Product Type</th>
+              <th>Product Name</th>
+              <th>Quantity Stock</th>
+              <th>Quantity Request</th>
+              <th>Asset Location</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>{{ taskData.supply.productType }}</td>
+              <td>{{ taskData.supply.productName }}</td>
+              <td>{{ taskData.supply.quantityStock }}</td>
+              <td>{{ taskData.supply.quantityRequest }}</td>
+              <td>{{ taskData.supply.assetLocation }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Features -->
+      <div class="section-card">
+        <div class="info-section-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" transform="rotate(45)">
+          <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+          <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+          <g id="SVGRepo_iconCarrier"> <path d="M6 11C6 8.17157 6 6.75736 6.87868 5.87868C7.75736 5 9.17157 5 12 5H15C17.8284 5 19.2426 5 20.1213 5.87868C21 6.75736 21 8.17157 21 11V16C21 18.8284 21 20.2426 20.1213 21.1213C19.2426 22 17.8284 22 15 22H12C9.17157 22 7.75736 22 6.87868 21.1213C6 20.2426 6 18.8284 6 16V11Z" stroke="#515cfb" stroke-width="1.5"></path>
+            <path opacity="0.5" d="M6 19C4.34315 19 3 17.6569 3 16V10C3 6.22876 3 4.34315 4.17157 3.17157C5.34315 2 7.22876 2 11 2H15C16.6569 2 18 3.34315 18 5" stroke="#515cfb" stroke-width="1.5"></path> </g></svg>
+          <h3>Feature</h3>
+        </div>
+        <div class="features-section" *ngFor="let feature of taskData.features; let i = index">
+          <div class="feature-header" style="color:blue">
+            <span>Bank: {{ taskData.features[i].bank }}</span>
+            <span>MID:{{ taskData.features[i].mid }}</span>
+            <span>TID:{{ taskData.features[i].tid }}</span>
+          </div>
+          <table class="transaction-table">
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>Nominal</th>
+                <th>Transaction Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let transaction of feature.transactions">
+                <td>{{ transaction.feature }}</td>
+                <td>{{ transaction.nominal }}</td>
+                <td>{{ transaction.status }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="activeTab === 'engineerReport'" class="engineer-report-tab">
+      <div class="section-card full-width">
+        <div class="info-section-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="#515cfb"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M10 11C10 10.4477 10.4477 10 11 10H13C13.5523 10 14 10.4477 14 11V19C14 19.5523 13.5523 20 13 20H11C10.4477 20 10 19.5523 10 19V11Z" stroke="#515cfb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path> <path d="M4 15C4 14.4477 4.44772 14 5 14H7C7.55228 14 8 14.4477 8 15V19C8 19.5523 7.55228 20 7 20H5C4.44772 20 4 19.5523 4 19V15Z" stroke="#515cfb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path> <path d="M16 7C16 6.44772 16.4477 6 17 6H19C19.5523 6 20 6.44772 20 7V19C20 19.5523 19.5523 20 19 20H17C16.4477 20 16 19.5523 16 19V7Z" stroke="#515cfb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>
+          <h3 style="color:#515cfb;">Engineer Activity Report</h3>
+        </div>
+        <div class="info-panel">
+          <div class="info-row">
+            <span class="label">Status Job</span>
+            <span class="value">
+              <span class="status-badge" [ngClass]="{
+            'status-completed': engineerActivity?.status === 'Completed',
+            'status-in-progress': engineerActivity?.status === 'In Progress',
+            'status-pending': engineerActivity?.status === 'Pending',
+            'status-failed': engineerActivity?.status === 'Failed'
+          }">{{ engineerActivity?.status }}</span>
+            </span>
+          </div>
+          <div class="info-row">
+            <span class="label">Started On</span>
+            <span class="value">{{ engineerActivity?.startedOn }}</span>
+          </div>
+          <div class="info-row">
+            <span class="label">Submitted On</span>
+            <span class="value">{{ engineerActivity?.submittedOn }}</span>
+          </div>
+          <div class="info-row">
+            <span class="label">Completed On</span>
+            <span class="value">{{ engineerActivity?.completedOn }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-header-full">
+        <div class="info-section-icon">
+          <svg width="16" height="16" viewBox="-4 0 20 20" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" fill="#515cfb">
+            <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+            <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+            <g id="SVGRepo_iconCarrier">
+              <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                <g id="Dribbble-Light-Preview" transform="translate(-384.000000, -7159.000000)" fill="#515cfb">
+                  <g id="icons" transform="translate(56.000000, 160.000000)">
+                    <path d="M338,7002 C338,7001.448 337.552,7001 337,7001 L331,7001 C330.448,7001 330,7001.448 330,7002 L330,7016 C330,7016.552 330.448,7017 331,7017 L337,7017 C337.552,7017 338,7016.552 338,7016 L338,7002 Z M340,7001 L340,7017 C340,7018.105 339.105,7019 338,7019 L330,7019 C328.895,7019 328,7018.105 328,7017 L328,7001 C328,6999.895 328.895,6999 330,6999 L338,6999 C339.105,6999 340,6999.895 340,7001 L340,7001 Z M335.021,7014 C335.021,7014.552 334.573,7015 334.021,7015 C333.469,7015 333.021,7014.552 333.021,7014 C333.021,7013.448 333.469,7013 334.021,7013 C334.573,7013 335.021,7013.448 335.021,7014 L335.021,7014 Z" id="phone-[#515cfb]"> </path>
+                  </g>
+                </g>
+              </g>
+            </g>
+          </svg>
+          <h3>EDC Condition</h3>
+        </div>
+      </div>
+
+      <div class="two-column-layout">
+        <div class="section-card">
+          <div class="info-panel">
+            <div class="info-row">
+              <span class="label">Kondisi EDC</span>
+              <span class="value">{{ edcCondition?.kondisiEDC }}</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Detail Kerusakan</span>
+              <span class="value">{{ edcCondition?.detailKerusakan }}</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Healthy Check EDC</span>
+              <span class="value">{{ edcCondition?.healthyCheckEDC }}</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Apakah benar EDC Rusak</span>
+              <span class="value">{{ edcCondition?.apakahBenarEDCRusak }}</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Problem EDC di Lapangan Sebenarnya</span>
+              <span class="value">{{ edcCondition?.problemEDCLapangan }}</span>
+            </div>
+            <div class="info-row" *ngFor="let problem of edcCondition?.subOtherProblem; let i = index">
+              <span class="label">Sub Other Problem</span>
+              <span class="value">
+                <span class="tag">{{ problem }}</span>
+              </span>
+            </div>
+            <div class="info-row">
+              <span class="label">Apakah Butuh Pergantian EDC</span>
+              <span class="value">
+                <span class="status-badge" [ngClass]="edcCondition?.apakahButuhPergantianEDC === 'Yes' ? 'status-yes' : 'status-no'">
+                  {{ edcCondition?.apakahButuhPergantianEDC }}
+                </span>
+              </span>
+            </div>
+            <div class="info-row">
+              <span class="label">Base</span>
+              <span class="value">{{ edcCondition?.base }}</span>
+            </div>
+            <div class="info-row">
+              <span class="label">EDC Active Bertransaksi</span>
+              <span class="value">
+                <span class="status-badge" [ngClass]="edcCondition?.edcActiveBertransaksi === 'Yes' ? 'status-yes' : 'status-no'">
+                  {{ edcCondition?.edcActiveBertransaksi }}
+                </span>
+              </span>
+            </div>
+            <div class="info-row">
+              <span class="label">Adaptor EDC</span>
+              <span class="value">{{ edcCondition?.adaptorEDC }}</span>
+            </div>
+            <div class="info-row" *ngFor="let problem of edcCondition?.problemNonTeknis; let i = index">
+              <span class="label">Problem Non-Teknis</span>
+              <span class="value">
+                <span class="tag">{{ problem }}</span>
+              </span>
+            </div>
+            <div class="info-row">
+              <span class="label">Sub Problem Non Teknis Alasan Disimpan</span>
+              <span class="value">{{ edcCondition?.subProblemNonTeknis }}</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Sticker Profile EDC</span>
+              <span class="value">{{ edcCondition?.stickerProfileEDC }}</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Kondisi Stiker EDC</span>
+              <span class="value">{{ edcCondition?.kondisiStikerEDC }}</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Ada Sticker Telp TY/PIC Kawasan TL</span>
+              <span class="value">{{ edcCondition?.adaStickerTelp }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <div class="info-panel">
+            <div class="info-row">
+              <span class="label">Materi Promo</span>
+              <span class="value">{{ edcCondition?.materiPromo }}</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Sub Materi Promo</span>
+              <span class="value">{{ edcCondition?.subMateriPromo }}</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Pembersihan EDC</span>
+              <span class="value">{{ edcCondition?.pembersihanEDC }}</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Buku Panduan</span>
+              <span class="value">{{ edcCondition?.bukuPanduan }}</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Tipe Komunikasi</span>
+              <span class="value">{{ edcCondition?.tipeKomunikasi }}</span>
+            </div>
+            <div class="info-row" *ngFor="let item of edcCondition?.kondisiJaringan | keyvalue; let i = index">
+              <span class="label">Kondisi Jaringan ( {{ item.key.toUpperCase() }} )</span>
+              <span class="value">{{ item.value }}</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Cellular Operator</span>
+              <span class="value">{{ edcCondition?.cellularOperator }}</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Type Signal</span>
+              <span class="value">{{ edcCondition?.typeSignal }}</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Bar Signal</span>
+              <span class="value">{{ edcCondition?.barSignal }}</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Transaksi di area meja Kasir</span>
+              <span class="value">{{ edcCondition?.transaksiDiAreaKasir }}</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Alasan Transaksi tidak di area Kasir</span>
+              <span class="value">{{ edcCondition?.alasanTransaksiTidakDiKasir }}</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Settlement</span>
+              <span class="value">{{ edcCondition?.settlement }}</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Versi Aplikasi EDC</span>
+              <span class="value">{{ edcCondition?.versiAplikasiEDC }}</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Durasi Koneksi</span>
+              <span class="value">{{ edcCondition?.durasiKoneksi }}</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Kelengkapan EDC</span>
+              <span class="value">{{ edcCondition?.kelengkapanEDC }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-header-full">
+        <div class="info-section-icon">
+          <svg fill="#2883fb" version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+               width="16" height="16" viewBox="0 0 442.548 442.548" xml:space="preserve" stroke="#2883fb"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <g> <path d="M415.264,168.488L382.837,48.455c-0.996-3.667-2.532-7.13-4.381-10.391c2.745-3.927,4.381-8.685,4.381-13.839 C382.837,10.843,371.985,0,358.612,0H81.106c-13.38,0-24.219,10.848-24.219,24.225c0,6.695,2.708,12.752,7.107,17.141 c-1.806,3.198-3.299,6.604-4.272,10.197L27.299,171.596c-4.389,16.251,1.987,29.967,14.479,33.234v237.717h361.037V200.933 C413.891,196.735,419.39,183.796,415.264,168.488z M311.258,68.569l27.398,101.416c0.421,1.579,1.051,3.092,1.652,4.61 c-12.236,20.033-30.014,28.733-49.385,23.915c-17.005-4.219-28.87-17.269-29.127-26.525V73.243c0-1.598-0.241-3.139-0.477-4.673 H311.258z M103.908,173.098l28.234-104.529h47.541c-0.241,1.535-0.476,3.075-0.476,4.673V173.84l-0.061-0.03 c-11.304,21.382-28.776,30.925-47.913,26.17c-15.863-3.934-26.922-16.183-26.922-24.706h-1.193 C103.371,174.54,103.705,173.845,103.908,173.098z M300.752,417.874H105.97v-77.91h34.955c3.35-7.561,10.891-12.849,19.699-12.849 c8.794,0,16.345,5.288,19.689,12.849h71.141c1-10.977,10.128-19.601,21.367-19.601c11.229,0,20.361,8.624,21.356,19.601h6.578 v77.91H300.752z M146.076,311.915c0-8.384,6.807-15.188,15.195-15.188s15.189,6.805,15.189,15.188c0,8.396-6.801,15.2-15.189,15.2 S146.076,320.311,146.076,311.915z M258.272,305.163c0-8.384,6.802-15.191,15.189-15.191c8.39,0,15.192,6.808,15.192,15.191 c0,8.393-6.803,15.2-15.192,15.2C265.074,320.363,258.272,313.556,258.272,305.163z M384.119,423.85h-23.893V266.213H85.977V423.85 h-25.5V205.851l5.489,0.106c12.99,0.263,26.539-9.498,33.877-23.064c4.192,10.142,15.936,19.68,29.899,23.145 c2.726,0.675,6.534,1.337,11,1.337c11.003,0,25.98-4.047,38.511-21.787c0.236,16.906,14.052,24.52,31.12,24.52h20.256 c14.72,0,26.972-10.235,30.244-23.953c6.029,8.292,16.558,15.436,28.558,18.408c2.917,0.727,7.004,1.434,11.781,1.434 c12.088,0,28.635-4.578,42.273-24.818c7.483,12.832,20.562,21.91,33.108,21.665l7.526-0.146V423.85z"></path> </g> </g></svg>
+          <h3>Info Merchant</h3>
+        </div>
+      </div>
+      <div class="two-column-layout">
+        <div class="section-card">
+          <div class="info-panel">
+            <div class="info-row">
+              <span class="label">Kepuasan Merchant</span>
+              <span class="value">
+                <span class="status-badge status-good">{{ infoMerchant?.merchantInfo?.kepuasanMerchant }}</span>
+              </span>
+            </div>
+            <div class="info-row">
+              <span class="label">Permintaan Merchant</span>
+              <span class="value">
+                <span class="status-badge status-good">{{ infoMerchant?.merchantInfo?.permintaanMerchant }}</span>
+              </span>
+            </div>
+            <div class="info-row">
+              <span class="label">Ada EDC Bank Lain</span>
+              <span class="value">
+                <span class="status-badge" [ngClass]="infoMerchant?.merchantInfo?.adaEDCBankLain === 'Ya' ? 'status-yes' : 'status-no'">
+                  {{ infoMerchant?.merchantInfo?.adaEDCBankLain }}
+                </span>
+              </span>
+            </div>
+            <div class="info-row">
+              <span class="label">List EDC</span>
+              <span class="value">
+                <span class="tag" *ngFor="let bank of infoMerchant?.merchantInfo?.listEDC?.split(', ')">
+                  {{ bank }}
+                </span>
+              </span>
+            </div>
+            <div class="info-row">
+              <span class="label">Type EDC Android</span>
+              <span class="value">{{ infoMerchant?.merchantInfo?.typeEDCAndroid }}</span>
+            </div>
+            <div class="info-row">
+              <span class="label">List EDC Status On</span>
+              <span class="value">{{ infoMerchant?.merchantInfo?.listEDCStatusOn }}</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Priority EDC</span>
+              <span class="value">
+                <span class="status-badge" [ngClass]="infoMerchant?.merchantInfo?.priorityEDC === 'Ya' ? 'status-yes' : 'status-no'">
+                  {{ infoMerchant?.merchantInfo?.priorityEDC }}
+                </span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <div class="info-panel">
+            <div class="info-row">
+              <span class="label">Indikasi Gesek Tunai</span>
+              <span class="value">{{ infoMerchant?.formIndikasiGesekTunai?.indikasiGesekTunai }}</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Detail Kondisi Merchant 3 Bulan Kedepan</span>
+              <span class="value">{{ infoMerchant?.formIndikasiGesekTunai?.detailKondisiMerchant }}</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Tanggal</span>
+              <span class="value">{{ infoMerchant?.formIndikasiGesekTunai?.tanggal }}</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Alamat</span>
+              <span class="value">{{ infoMerchant?.formIndikasiGesekTunai?.alamat }}</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Kelayakan EDC</span>
+              <span class="value">{{ infoMerchant?.formIndikasiGesekTunai?.alamat }}</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Stock Thermal Saat Ini</span>
+              <span class="value">{{ infoMerchant?.formIndikasiGesekTunai?.stockThermalSaatIni }}</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Thermal</span>
+              <span class="value">{{ infoMerchant?.formIndikasiGesekTunai?.thermal }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div class="section-card-merchant">
+          <h3>Jam Operasional Merchant</h3>
+        </div>
+        <div class="schedule-grid">
+          <div class="schedule-item">
+            <span class="day">Monday</span>
+            <span class="time">{{ infoMerchant?.jamOperasional?.monday }}</span>
+          </div>
+          <div class="schedule-item">
+            <span class="day">Tuesday</span>
+            <span class="time">{{ infoMerchant?.jamOperasional?.tuesday }}</span>
+          </div>
+          <div class="schedule-item">
+            <span class="day">Wednesday</span>
+            <span class="time">{{ infoMerchant?.jamOperasional?.wednesday }}</span>
+          </div>
+          <div class="schedule-item">
+            <span class="day">Thursday</span>
+            <span class="time">{{ infoMerchant?.jamOperasional?.thursday }}</span>
+          </div>
+          <div class="schedule-item">
+            <span class="day">Friday</span>
+            <span class="time">{{ infoMerchant?.jamOperasional?.friday }}</span>
+          </div>
+          <div class="schedule-item">
+            <span class="day">Saturday</span>
+            <span class="time">{{ infoMerchant?.jamOperasional?.saturday }}</span>
+          </div>
+          <div class="schedule-item">
+            <span class="day">Sunday</span>
+            <span class="time">{{ infoMerchant?.jamOperasional?.sunday }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-header-full">
+        <div class="info-section-icon">
+          <svg fill="#2a77f4" height="16" width="16" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512" xml:space="preserve">
+          <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+          <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+          <g id="SVGRepo_iconCarrier"> <g> <g> <g>
+          <path d="M448,288.61V89.259c0-25.734-20.858-46.592-46.592-46.592h-60.07V32.491C341.338,14.543,326.794,0,308.847,0H160.495 c-17.947,0-32.491,14.543-32.491,32.491v10.176H67.925c-25.734,0-46.592,20.858-46.592,46.592v376.149 c0,25.734,20.858,46.592,46.592,46.592h294.741c70.683,0,128-57.317,128-128C490.667,346.1,474.182,312.049,448,288.61z M170.671,42.667h127.996v42.667H170.671V42.667z M67.925,469.333c-2.17,0-3.925-1.755-3.925-3.925V89.259 c0-2.17,1.755-3.925,3.925-3.925H128v10.176C128,113.457,142.543,128,160.491,128h0.004h148.348h0.004 c17.947,0,32.491-14.543,32.491-32.491V85.333h60.07c2.17,0,3.925,1.755,3.925,3.925v174.037 c-10.845-3.834-22.359-6.247-34.322-7.018c-0.076-0.005-0.153-0.01-0.229-0.015c-0.766-0.048-1.533-0.092-2.302-0.126 c-0.428-0.02-0.857-0.033-1.286-0.049c-0.511-0.018-1.021-0.039-1.534-0.05c-0.996-0.024-1.994-0.038-2.994-0.038 c-70.683,0-128,57.317-128,128c0,1.066,0.014,2.128,0.04,3.188c0.009,0.354,0.026,0.706,0.037,1.059 c0.023,0.705,0.046,1.411,0.08,2.113c0.02,0.417,0.049,0.831,0.073,1.247c0.037,0.636,0.074,1.272,0.121,1.905 c0.032,0.441,0.072,0.88,0.109,1.32c0.051,0.605,0.102,1.21,0.161,1.812c0.044,0.452,0.094,0.902,0.143,1.352 c0.064,0.588,0.129,1.175,0.201,1.761c0.056,0.456,0.116,0.911,0.177,1.365c0.077,0.575,0.157,1.15,0.241,1.722 c0.068,0.458,0.138,0.914,0.21,1.371c0.09,0.569,0.185,1.137,0.282,1.703c0.078,0.452,0.157,0.903,0.24,1.353 c0.105,0.569,0.214,1.137,0.326,1.703c0.088,0.443,0.175,0.886,0.268,1.328c0.119,0.571,0.245,1.139,0.372,1.707 c0.097,0.433,0.192,0.867,0.293,1.299c0.135,0.578,0.279,1.154,0.422,1.729c0.104,0.416,0.204,0.832,0.312,1.246 c0.157,0.604,0.323,1.205,0.489,1.806c0.104,0.379,0.205,0.76,0.313,1.137c0.194,0.68,0.399,1.355,0.604,2.031 c0.09,0.295,0.174,0.592,0.266,0.886c0.302,0.967,0.614,1.929,0.937,2.886c0.045,0.134,0.095,0.266,0.14,0.4 c0.281,0.822,0.568,1.641,0.865,2.455c0.121,0.332,0.249,0.66,0.373,0.99c0.23,0.613,0.459,1.226,0.698,1.835 c0.148,0.376,0.302,0.75,0.453,1.124c0.225,0.557,0.449,1.115,0.682,1.669c0.165,0.393,0.336,0.783,0.504,1.174 c0.23,0.532,0.46,1.063,0.696,1.591c0.178,0.397,0.36,0.792,0.542,1.187c0.237,0.515,0.476,1.029,0.719,1.541 c0.19,0.399,0.384,0.796,0.578,1.193c0.246,0.504,0.495,1.006,0.748,1.505c0.2,0.395,0.402,0.789,0.606,1.181 c0.258,0.496,0.519,0.991,0.783,1.483c0.208,0.389,0.418,0.777,0.63,1.163c0.271,0.493,0.546,0.982,0.822,1.471 c0.215,0.379,0.43,0.759,0.649,1.136c0.285,0.491,0.575,0.978,0.866,1.465c0.22,0.368,0.439,0.737,0.662,1.102 c0.305,0.499,0.617,0.993,0.928,1.487c0.218,0.346,0.434,0.693,0.655,1.037c0.338,0.524,0.683,1.043,1.028,1.562 c0.204,0.307,0.405,0.617,0.612,0.922c0.41,0.605,0.828,1.203,1.248,1.8c0.15,0.214,0.297,0.431,0.448,0.644 c0.575,0.808,1.159,1.609,1.753,2.403c0.126,0.169,0.257,0.334,0.384,0.503c0.469,0.622,0.941,1.241,1.421,1.854 c0.222,0.284,0.451,0.562,0.675,0.844c0.392,0.492,0.784,0.984,1.184,1.47c0.256,0.311,0.516,0.617,0.775,0.926 c0.378,0.451,0.756,0.902,1.14,1.348c0.274,0.318,0.553,0.632,0.83,0.948c0.262,0.298,0.519,0.599,0.783,0.894H67.925z M362.667,469.333c-47.119,0-85.333-38.214-85.333-85.333s38.214-85.333,85.333-85.333c1.298,0,2.587,0.041,3.872,0.098 c0.658,0.031,1.314,0.077,1.969,0.123c0.517,0.035,1.033,0.073,1.547,0.118c15.797,1.418,30.758,7.358,43.753,17.174l6.478,4.893 C437.315,336.675,448,359.091,448,384C448,431.119,409.786,469.333,362.667,469.333z"></path>
+          <path d="M390.248,347.582l-27.582,27.582l-6.248-6.248c-8.331-8.331-21.839-8.331-30.17,0c-8.331,8.331-8.331,21.839,0,30.17 l21.333,21.333c8.331,8.331,21.839,8.331,30.17,0l42.667-42.667c8.331-8.331,8.331-21.839,0-30.17 C412.087,339.251,398.58,339.251,390.248,347.582z"></path>
+          <path d="M128,213.333h42.667c11.782,0,21.333-9.551,21.333-21.333s-9.551-21.333-21.333-21.333H128 c-11.782,0-21.333,9.551-21.333,21.333S116.218,213.333,128,213.333z"></path>
+          <path d="M256,213.333h85.333c11.782,0,21.333-9.551,21.333-21.333s-9.551-21.333-21.333-21.333H256 c-11.782,0-21.333,9.551-21.333,21.333S244.218,213.333,256,213.333z"></path>
+          <path d="M192,341.333h-85.333c-11.782,0-21.333,9.551-21.333,21.333S94.885,384,106.667,384H192 c11.782,0,21.333-9.551,21.333-21.333S203.782,341.333,192,341.333z"></path>
+          <path d="M128,298.667h106.667c11.782,0,21.333-9.551,21.333-21.333c0-11.782-9.551-21.333-21.333-21.333H128 c-11.782,0-21.333,9.551-21.333,21.333C106.667,289.115,116.218,298.667,128,298.667z"></path> </g> </g> </g> </g></svg>
+          <h3>Training</h3>
+        </div>
+      </div>
+
+      <div class="three-column-layout">
+        <div class="section-card">
+          <div class="section-card-merchant">
+            <h3>Training Material</h3>
+          </div>
+          <div class="checklist">
+            <label class="checklist-item" *ngFor="let item of trainingData?.trainingMaterial">
+              <span class="item-name">{{ item.name }}</span>
+              <input type="checkbox" [checked]="item.checked" (change)="item.checked = !item.checked">
+              <span class="checkmark"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-card-merchant">
+            <h3>Kelengkapan EDC Dongle <span class="sub-title">(if non MTI)</span></h3>
+          </div>
+          <div class="checklist">
+            <label class="checklist-item" *ngFor="let item of trainingData?.kelengkapanEDC">
+              <span class="item-name">{{ item.name }}</span>
+              <input type="checkbox" [checked]="item.checked" (change)="item.checked = !item.checked">
+              <span class="checkmark"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-card-merchant">
+            <h3>Material Promo <span class="sub-title">(if materi promo diisi ada)</span></h3>
+          </div>
+          <div class="checklist">
+            <label class="checklist-item" *ngFor="let item of trainingData?.materialPromo">
+              <span class="item-name">{{ item.name }}</span>
+              <input type="checkbox" [checked]="item.checked" (change)="item.checked = !item.checked">
+              <span class="checkmark"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-card full-width">
+        <div class="section-card-merchant">
+          <h3>Daftar Kasir</h3>
+        </div>
+        <div class="kasir-grid">
+          <div class="kasir-item" *ngFor="let kasir of trainingData?.daftarKasir; let i = index">
+            <div class="kasir-body">
+              <div class="kasir-field">
+                <span class="label">Nama</span>
+                <span class="value">{{ kasir.name }}</span>
+              </div>
+              <div class="kasir-field">
+                <span class="label">Phone</span>
+                <span class="value">{{ kasir.phone }}</span>
+              </div>
+              <div class="kasir-field">
+                <span class="label">Email</span>
+                <span class="value">{{ kasir.email }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-card full-width">
+        <div class="info-section-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="#1b7bf8"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <circle opacity="0.5" cx="12" cy="9" r="3" stroke="#1b7bf8" stroke-width="1.5"></circle> <circle cx="12" cy="12" r="10" stroke="#1b7bf8" stroke-width="1.5"></circle> <path opacity="0.5" d="M17.9691 20C17.81 17.1085 16.9247 15 11.9999 15C7.07521 15 6.18991 17.1085 6.03076 20" stroke="#1b7bf8" stroke-width="1.5" stroke-linecap="round"></path> </g></svg>
+          <h3 style="color:#515cfb;">PIC Information</h3>
+        </div>
+        <div class="kasir-grid">
+          <div class="kasir-item" *ngFor="let kasir of trainingData?.daftarKasir; let i = index">
+            <div class="kasir-body">
+              <div class="kasir-field">
+                <span class="label">Nama</span>
+                <span class="value">{{ kasir.name }}</span>
+              </div>
+              <div class="kasir-field">
+                <span class="label">Phone</span>
+                <span class="value">{{ kasir.phone }}</span>
+              </div>
+              <div class="kasir-field">
+                <span class="label">Email</span>
+                <span class="value">{{ kasir.email }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-card full-width">
+        <div class="remarks-section">
+          <div class="remarks-header">
+            <svg width="16" height="16" viewBox="-102.4 -102.4 1228.80 1228.80" xmlns="http://www.w3.org/2000/svg" fill="#515cfb" transform="matrix(1, 0, 0, -1, 0, 0)rotate(0)" stroke="#515cfb"><g id="SVGRepo_bgCarrier" stroke-width="0"><path transform="translate(-102.4, -102.4), scale(38.4)" d="M16,30.675353871451485C18.945437373255118,30.523617208088346,20.858056893707126,27.698767871564268,23.16039419069291,25.85543710751654C25.329400906807503,24.11885541183077,28.370312360525265,22.933456919860024,29.03833559626515,20.236412041321163C29.7003837748738,17.5634905710301,27.881657830786818,14.954512359033409,26.441798281511858,12.607254074245885C25.281076538522203,10.71504609539308,23.26333628076878,9.744785837303734,21.660474000830458,8.209025923959828C19.694822323431207,6.325664460201921,18.622219284847326,3.333894372289504,16,2.6025921487145958C13.138282810280298,1.804497131956147,9.648218109490777,2.236991037450325,7.462736623559104,4.2494650383660595C5.313934714785688,6.228163097517591,6.291228979763789,9.778185281724403,5.245573309881223,12.505674946687545C4.107038222393722,15.47543141027447,0.4330733973354375,17.731264264527688,1.1020724438245768,20.840630096052358C1.7646507894162586,23.920153870118558,5.65391221191787,24.886462889303814,8.28275907023389,26.621870891650218C10.768537672177272,28.26283375878252,13.025378702811128,30.82859396900126,16,30.675353871451485" fill="#7ed0ec" strokewidth="0"></path></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"><path fill="#515cfb" d="M768 832a128 128 0 0 1-128 128H192A128 128 0 0 1 64 832V384a128 128 0 0 1 128-128v64a64 64 0 0 0-64 64v448a64 64 0 0 0 64 64h448a64 64 0 0 0 64-64h64z"></path><path fill="#515cfb" d="M384 128a64 64 0 0 0-64 64v448a64 64 0 0 0 64 64h448a64 64 0 0 0 64-64V192a64 64 0 0 0-64-64H384zm0-64h448a128 128 0 0 1 128 128v448a128 128 0 0 1-128 128H384a128 128 0 0 1-128-128V192A128 128 0 0 1 384 64z"></path></g></svg>
+            <h3 style="color:#515cfb;">Remarks</h3>
+          </div>
+          <div class="remarks-body">
+            <div class="remarks-label">
+              <span class="label"><strong>Remark:</strong>Submit</span>
+            </div>
+            <div class="remarks-input">
+              <textarea class="remark-textarea"
+                        placeholder="Type your remark here..."
+                        rows="3"
+                        *ngFor="let remark of remarkText"></textarea>
+            </div>
+          </div>
+          </div>
+        </div>
+
+        <div class="remarks-actions">
+          <button class="btn-close" (click)="closeRemarks()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 6L6 18M6 6L18 18" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            Close
+          </button>
+        </div>
+      </div>
+
+
+
+      <div *ngIf="activeTab === 'captures'" class="placeholder-tab">
+        <p>Captures Content</p>
+      </div>
+      <div *ngIf="activeTab === 'location'" class="placeholder-tab">
+        <p>Location Content</p>
+      </div>
+    </div>
+</div>
+
+<ng-template #loadingTemplate>
+  <div class="loading">Loading task data...</div>
+</ng-template>
